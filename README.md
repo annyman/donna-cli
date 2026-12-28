@@ -99,3 +99,7 @@ uv run ruff check .
 
 Most tests run the real server, with stand-ins for the models. They need its folder, after `uv sync`
 there, and are skipped without it.
+
+## License
+
+[MIT](LICENSE)
