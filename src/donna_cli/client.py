@@ -9,7 +9,7 @@ import httpx
 
 HOW_TO_START = """\
 I can't reach donna-server at {url}.
-Start it with: systemctl --user start donna-server
+Start it with: donna-server start
 Or, if you haven't set it up yet: donna-server install"""
 PATIENCE = httpx.Timeout(600, connect=5)  # models can be slow, and Ctrl-C stops the wait
 
@@ -83,7 +83,7 @@ class Client:
 
 OLDER = """\
 donna-server is an older version than this command. Update it, then run:
-systemctl --user restart donna-server"""
+donna-server restart"""
 
 
 class Interrupted(Exception):
