@@ -69,7 +69,7 @@ def server(tmp_path_factory):
     python = SERVER / ".venv" / "bin" / "python"
     if not python.exists():
         pytest.skip(f"needs donna-server in {SERVER}, after `uv sync` there")
-    command = [python, Path(__file__).with_name("serve.py"), SERVER, tmp_path_factory.mktemp("db")]
+    command = [python, SERVER / "tests" / "serve.py", tmp_path_factory.mktemp("db")]
     running = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
     try:
         yield f"http://127.0.0.1:{int(running.stdout.readline())}"
