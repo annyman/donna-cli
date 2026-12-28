@@ -44,14 +44,14 @@ class Client:
             raise Trouble(OLDER)
         raise Trouble(f"donna-server gave error {reply.status_code}.")
 
-    def plan(self, first: str | None = None, days: int = 1) -> dict:
-        return self._send("GET", "plan", params={"days": days} | ({"from": first} if first else {}))
+    def waiting(self) -> list[dict]:
+        return self._send("GET", "plan")["waiting"]
 
     def now(self) -> dict:
         return self._send("GET", "now")
 
-    def tasks(self) -> dict:
-        return self._send("GET", "tasks")
+    def tasks(self, every: bool) -> dict:
+        return self._send("GET", "tasks", params={"every": int(every)})
 
     def do(self, body: dict) -> dict:
         """Make a change. Its reply has a status: done, question or failed."""
@@ -66,7 +66,7 @@ class Client:
         except KeyboardInterrupt:
             # Closing the connection alone wouldn't stop the server.
             raise Interrupted(self.stop(request)) from None
-        if "others_moved" not in reply:
+        if "next" not in reply:
             raise Trouble(OLDER)
         return reply
 
@@ -76,6 +76,9 @@ class Client:
 
     def preview(self, change: dict) -> dict:
         return self._send("POST", "preview", json={"change": change})
+
+    def form(self, **body) -> dict:
+        return self._send("POST", "form", json=body)
 
     def hear(self, sound: bytes, kind: str) -> str:
         return self._send("POST", "hear", content=sound, headers={"Content-Type": kind})["text"]

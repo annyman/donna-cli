@@ -2,8 +2,11 @@
 
 Donna on the command line. Say what you need to do, and Donna finds the time.
 
-This is only the part you type into. [donna-server](https://github.com/annyman/donna-server) keeps
-the calendar, asks the models and does the planning, and has to be running.
+This is only the part you type into and look at.
+[donna-server](https://github.com/annyman/donna-server) does everything else, and has to be running.
+
+**The rule:** all logic lives in donna-server. This repo only draws what the server sends and passes on
+what you type. It never reads a date, checks a value, picks a task or works out a time by itself.
 
 ## In your own words
 
@@ -65,7 +68,7 @@ and offline.
 `TASK` is a name, part of one, or an id from `donna list`. `done`, `missed` and `more` mean what you're
 doing now if you leave it out. `add`, `edit` and `move` take `--preview` to only show what would happen.
 
-If what follows a command isn't clear, such as `donna move gym to 7`, Donna reads it as a sentence.
+If what follows a command isn't clear, such as `donna move gym to 7`, the server reads it as a sentence.
 
 ## Install on Fedora
 

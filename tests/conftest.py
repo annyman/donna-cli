@@ -1,14 +1,12 @@
 import io
 import os
 import subprocess
-from datetime import datetime
 from pathlib import Path
 
 import httpx
 import pytest
 from rich.console import Console
 
-from donna_cli import commands
 from donna_cli.client import Client
 from donna_cli.main import run
 
@@ -37,13 +35,11 @@ class Donna:
     """Runs the command against a real server that has fake models."""
 
     def __init__(self, url):
-        self.url, self.clock = url, None
+        self.url = url
         self.rig(reset=True, now="2026-12-28T09:00")  # a Monday
 
     def rig(self, **values):
         httpx.post(f"{self.url}/rig", json=values, trust_env=False).raise_for_status()
-        if "now" in values:
-            self.clock = datetime.fromisoformat(values["now"])
 
     def __call__(self, *words, typed=(), code=0):
         terminal = Terminal()
@@ -59,7 +55,8 @@ class Donna:
         return self(sentence, code=code, typed=typed)
 
     def blocks(self, first="2026-12-28", days=1):
-        plan = Client(self.url).plan(first, days)
+        query = {"from": first, "days": days}
+        plan = httpx.get(f"{self.url}/api/plan", params=query, trust_env=False).json()
         return [
             f"{b['task']['title']} {b['start'][11:]}-{b['end'][11:]}"
             for day in plan["days"]
@@ -82,10 +79,8 @@ def server(tmp_path_factory):
 
 
 @pytest.fixture
-def donna(server, monkeypatch):
-    found = Donna(server)
-    monkeypatch.setattr(commands, "now", lambda: found.clock)
-    return found
+def donna(server):
+    return Donna(server)
 
 
 @pytest.fixture

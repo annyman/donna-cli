@@ -155,7 +155,6 @@ def test_repeats_reminders_and_one_go(donna):
     "words, problem",
     [
         (["Gym", "--at", "6"], "isn't a clear time"),
-        (["Gym", "--at", "6pm"], "needs a length"),
         (["Gym", "--at", "6pm", "--around", "7pm"], "not both"),
         (["--length", "1h"], "needs a title"),
         (["Gym", "--lenght", "1h"], "--lenght"),
@@ -284,8 +283,8 @@ def test_leaving_the_form(donna):
 
 
 def test_the_form_makes_a_reminder(donna):
-    out = donna("add", typed=["Call mum", "5m", "type reminder", "", "time 5pm", ""])
-    assert "A reminder needs a time" in out
+    out = donna("add", typed=["Call mum", "", "type reminder", "", "5pm", ""])
+    assert "When does it start?" in out
     assert "Reminder: Call mum" in donna("plan")
 
 

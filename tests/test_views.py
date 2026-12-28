@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from rich.console import Console
 
-from donna_cli.views import show_messages, show_plan
+from donna_cli.views import show_days, show_messages
 
 GOLDEN = sorted(Path(__file__).with_name("golden").glob("*.json"))
 
@@ -26,7 +26,7 @@ def test_plans_look_as_they_always_did(path):
             legacy_windows=False,
             _environ={},
         )
-        show_plan(console, saved["plan"])
+        show_days(console, saved["plan"])
         assert out.getvalue() == expected
 
 

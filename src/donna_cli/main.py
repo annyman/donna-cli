@@ -90,4 +90,4 @@ def _do(words: list[str], talk: Talk) -> bool:
             return Commands(talk).run(words)
         except AsSentence:
             pass
-    return talk.say(" ".join(words) or "today")
+    return talk.do("say", sentence=" ".join(words) or "today")["status"] == "done"
